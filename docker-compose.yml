@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  server:
+    build: ./server
+    container_name: chat_app_server
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://mongo:27017/chat-app
+      - JWT_SECRET=supersecretjwtkey_docker
+      - JWT_EXPIRE=30d
+    depends_on:
+      - mongo
+    volumes:
+      - ./server/uploads:/app/uploads
+
+  mongo:
+    image: mongo:latest
+    container_name: chat_app_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - chat-app-mongo-data:/data/db
+
+volumes:
+  chat-app-mongo-data:

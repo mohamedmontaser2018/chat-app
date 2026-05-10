@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatDash Admin | Users</title>
+    <link rel="stylesheet" href="/dashboard/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="/dashboard/assets/app-logo.png" class="logo-mark-small" alt="ChatDash logo">
+                <h2>ChatDash</h2>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="/dashboard/dashboard.html">Overview</a></li>
+                <li><a href="/dashboard/users.html" class="active">Users</a></li>
+                <li><a href="/dashboard/rooms.html">Rooms</a></li>
+                <li><a href="/dashboard/messages.html">Messages</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="admin-profile" id="adminProfile"></div>
+                <button class="btn btn-block" style="background: rgba(255,255,255,0.1); color: white"
+                    onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>Users Management</h1>
+                    <p style="color: var(--text-muted)">View and manage platform users.</p>
+                </div>
+                <button class="btn btn-primary" onclick="alert('Add user modal opening...')">Add User</button>
+            </header>
+
+            <div class="glass-container table-container">
+                <div style="overflow-x: auto;">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/dashboard/js/app.js"></script>
+    <script src="/dashboard/js/users.js"></script>
+</body>
+
+</html>

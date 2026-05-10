@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Login</title>
+    <link rel="stylesheet" href="/dashboard/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="login-body">
+    <div class="glass-container login-box">
+        <div class="logo">
+            <img src="/dashboard/assets/app-logo.png" class="logo-mark" alt="ChatDash logo">
+            <h2>ChatDash Admin</h2>
+        </div>
+        <img src="/dashboard/assets/system-admin.png" class="login-admin-image" alt="System Admin">
+        <p class="subtitle">Enter your admin credentials</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required placeholder="admin@chatapp.com">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+                Sign In <span class="loader hidden" id="loginLoader"></span>
+            </button>
+            <div id="errorMsg" class="error-msg"></div>
+        </form>
+    </div>
+
+    <script src="/dashboard/js/app.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMsg');
+            const btn = e.target.querySelector('button');
+            const loader = document.getElementById('loginLoader');
+
+            errorMsg.textContent = '';
+
+            // Basic UI animation
+            btn.classList.add('loading');
+            loader.classList.remove('hidden');
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    if (data.role !== 'admin') {
+                        errorMsg.textContent = 'Access denied. Admins only.';
+                        btn.classList.remove('loading');
+                        loader.classList.add('hidden');
+                        return;
+                    }
+                    localStorage.setItem('adminToken', data.token);
+                    localStorage.setItem('adminUser', JSON.stringify(data));
+                    window.location.href = '/dashboard/dashboard.html';
+                } else {
+                    errorMsg.textContent = data.message || 'Login failed';
+                }
+            } catch (error) {
+                errorMsg.textContent = 'Server error. Try again.';
+            } finally {
+                btn.classList.remove('loading');
+                loader.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+
+</html>

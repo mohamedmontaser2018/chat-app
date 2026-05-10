@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="facebook_app_id">918397387272292</string>
+    <string name="facebook_client_token">CLIENT_TOKEN_HERE</string>
+    <string name="app_name">ChatApp</string>
+    <string name="fb_login_protocol_scheme">fb918397387272292</string>
+</resources>

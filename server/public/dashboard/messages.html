@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatDash Admin | Messages</title>
+    <link rel="stylesheet" href="/dashboard/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .chat-container {
+            display: flex;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .rooms-sidebar {
+            width: 300px;
+            border-right: 1px solid var(--glass-border);
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .room-item {
+            padding: 16px;
+            border-bottom: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .room-item:hover,
+        .room-item.active {
+            background: rgba(88, 166, 255, 0.1);
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.02);
+            font-weight: 600;
+        }
+
+        .messages-list {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .msg-bubble {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 16px;
+            border-radius: 8px;
+            max-width: 80%;
+            position: relative;
+        }
+
+        .msg-sender {
+            font-size: 0.8rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .msg-content {
+            font-size: 0.95rem;
+        }
+
+        .msg-time {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            text-align: right;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: transparent;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .msg-bubble:hover .delete-btn {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="/dashboard/assets/app-logo.png" class="logo-mark-small" alt="ChatDash logo">
+                <h2>ChatDash</h2>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="/dashboard/dashboard.html">Overview</a></li>
+                <li><a href="/dashboard/users.html">Users</a></li>
+                <li><a href="/dashboard/rooms.html">Rooms</a></li>
+                <li><a href="/dashboard/messages.html" class="active">Messages</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="admin-profile" id="adminProfile"></div>
+                <button class="btn btn-block" style="background: rgba(255,255,255,0.1); color: white"
+                    onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 30px;">
+                <h1>Messages Moderation</h1>
+                <p style="color: var(--text-muted)">Monitor and moderate platform messages in real-time.</p>
+            </header>
+
+            <div class="chat-container">
+                <div class="rooms-sidebar" id="roomsList">
+                    <div style="padding:20px; text-align:center; color:var(--text-muted)">Loading rooms...</div>
+                </div>
+                <div class="chat-area">
+                    <div class="chat-header" id="chatHeader">
+                        Select a room to monitor
+                    </div>
+                    <div class="messages-list" id="messagesList">
+                        <!-- Messages populate here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/dashboard/js/app.js"></script>
+    <script src="/dashboard/js/messages.js"></script>
+</body>
+
+</html>

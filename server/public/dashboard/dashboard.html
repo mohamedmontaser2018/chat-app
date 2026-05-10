@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatDash Admin | Dashboard</title>
+    <link rel="stylesheet" href="/dashboard/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="/dashboard/assets/app-logo.png" class="logo-mark-small" alt="ChatDash logo">
+                <h2>ChatDash</h2>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="/dashboard/dashboard.html" class="active">Overview</a></li>
+                <li><a href="/dashboard/users.html">Users</a></li>
+                <li><a href="/dashboard/rooms.html">Rooms</a></li>
+                <li><a href="/dashboard/messages.html">Messages</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="admin-profile" id="adminProfile">
+                    <!-- Loaded via JS -->
+                </div>
+                <button class="btn btn-block" style="background: rgba(255,255,255,0.1); color: white"
+                    onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header style="margin-bottom: 30px;">
+                <h1>Dashboard Overview</h1>
+                <p style="color: var(--text-muted)">Welcome back, Admin. Here's what's happening.</p>
+            </header>
+
+            <div class="stats-grid">
+                <div class="glass-container stat-card">
+                    <h3>Total Users</h3>
+                    <div class="value" id="statUsers">--</div>
+                </div>
+                <div class="glass-container stat-card">
+                    <h3>Total Rooms</h3>
+                    <div class="value" id="statRooms">--</div>
+                </div>
+                <div class="glass-container stat-card">
+                    <h3>Platform Messages</h3>
+                    <div class="value" id="statMessages">--</div>
+                </div>
+                <div class="glass-container stat-card">
+                    <h3>Online Now</h3>
+                    <div class="value" id="statOnline">
+                        <span class="pulse-dot" style="display:inline-block; margin-right:8px;"></span>--
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-container table-container">
+                <h3 style="margin-bottom: 20px;">Recent Users</h3>
+                <div style="overflow-x: auto;">
+                    <table id="recentUsersTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Joined</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/dashboard/js/app.js"></script>
+    <script src="/dashboard/js/dashboard.js"></script>
+</body>
+
+</html>
